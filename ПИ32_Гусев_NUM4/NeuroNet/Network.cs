@@ -21,5 +21,33 @@
             output_layer.Recognize(this, null);
         }
 
+        //непосредественное обучение
+        public void Train(Network net)
+        {
+            input_layer = new InputLayer(NetworkMode.Train);
+
+            int epoches = 200;
+            double tmpSumError;
+            double[] errors;
+            double[] temp_gsums1;
+            double[] temp_gsums2;
+
+            e_error_avr = new double[epoches];
+            for (int k = 0; k < epoches; k++)
+            {
+                e_error_avr[k] = 0;
+                input_layer.Shuffling_Array_Rows(input_layer.Trainset);
+                for (int i =0; i< input_layer.Trainset.GetLength(0); i++)
+                {
+                    double[] tmpTrain = new double[15];
+                    for (int j = 0; j < tmpTrain.Length; j++)
+                        tmpTrain[j] = input_layer.Trainset[i, j+1];
+
+                    ForwardPass(tmpTrain);
+
+                    //Напомнить 
+                }
+            }
+        }
     }
 }
