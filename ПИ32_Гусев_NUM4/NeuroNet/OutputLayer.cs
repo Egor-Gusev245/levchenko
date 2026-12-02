@@ -21,20 +21,20 @@ namespace ПИ32_Гусев_NUM4.NeuroNet
 
         public override double[] BackwardPass(double[] errors)
         {
-            double[] gr_sum = new double[numofneurons];
+            double[] gr_sum = new double[numofprevneurons];
 
             //вычисление градиентых сумм выходного слоя
-            for (int j=0; j<numofneurons; j++)
+            for (int j=0; j<numofprevneurons; j++)
             {
                 double sum = 0;
                 for (int k=0; k<numofneurons; k++)
-                    sum += neurons[k].Weights[j + 1] + errors[k];
+                    sum += neurons[k].Weights[j + 1] * errors[k];
 
                 gr_sum[j] = sum;
             }
 
             for (int i=0; i<numofneurons; i++)
-                for (int n=0; n<numofneurons; n++)
+                for (int n=0; n<numofprevneurons + 1; n++)
                 {
                     double deltaw;
                     if (n == 0)
@@ -43,7 +43,7 @@ namespace ПИ32_Гусев_NUM4.NeuroNet
                         deltaw = momentum * lastdeltaweights[i, n] + learningrate * errors[i] * neurons[i].Inputs[n - 1];
                     
                     lastdeltaweights[i, n] = deltaw;
-                    neurons[i].Weights[n] = deltaw;
+                    neurons[i].Weights[n] += deltaw;
                 }
             return gr_sum;
 

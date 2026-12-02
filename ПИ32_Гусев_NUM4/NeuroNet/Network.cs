@@ -5,7 +5,7 @@
         private InputLayer input_layer = null;
         private HiddenLayer hidden_layer1 = new HiddenLayer(70, 15, NeuronType.Hidden, nameof(hidden_layer1));
         private HiddenLayer hidden_layer2 = new HiddenLayer(32, 70, NeuronType.Hidden, nameof(hidden_layer2));
-        private OutputLayer output_layer = new OutputLayer(10, 32, NeuronType.Hidden, nameof(output_layer));
+        private OutputLayer output_layer = new OutputLayer(10, 32, NeuronType.Output, nameof(output_layer));
         private double[] fact = new double[10]; // массив фактического выхода сети
         private double[] e_error_avr;
         public double[] Fact { get => fact; }
@@ -26,7 +26,7 @@
         {
             input_layer = new InputLayer(NetworkMode.Train);
 
-            int epoches = 200;
+            int epoches = 50;
             double tmpSumError;
             double[] errors;
             double[] temp_gsums1;
@@ -45,9 +45,31 @@
 
                     ForwardPass(tmpTrain);
 
-                    //Напомнить 
+                    tmpSumError = 0;
+                    errors = new double[fact.Length];
+                    for (int x = 0; x < errors.Length; x++)
+                    {
+                        if (x == input_layer.Trainset[i, 0])
+                            errors[x] = 1.0 - fact[x];
+                        else
+                            errors[x] = -fact[x]; // 0 - fact
+
+                        tmpSumError += errors[x] * errors[x] / 2; // энергия ошибки
+                    }
+                    e_error_avr[k] += tmpSumError / errors.Length; //суммарное значение энергии ошибки
+
+                    // корректировка весов
+                    temp_gsums2 = output_layer.BackwardPass(errors);
+                    temp_gsums1 = hidden_layer2.BackwardPass(temp_gsums2);
+                    hidden_layer1.BackwardPass(temp_gsums1);
                 }
+                e_error_avr[k] /= input_layer.Trainset.GetLength(0); // среднее значение энергии ошибки
             }
+            input_layer = null;
+
+            hidden_layer1.WeightInitialize(MemoryMode.SET, nameof(hidden_layer1) + "_memory.csv");
+            hidden_layer2.WeightInitialize(MemoryMode.SET, nameof(hidden_layer2) + "_memory.csv");
+            output_layer.WeightInitialize(MemoryMode.SET, nameof(output_layer) + "_memory.csv");
         }
     }
 }

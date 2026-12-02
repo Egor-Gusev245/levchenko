@@ -38,6 +38,16 @@ namespace ПИ32_Гусев_NUM4.NeuroNet
             }
             output = Logistic(sum);
             derivative = output * (1.0 - output);
+            switch (type)
+            {
+                case NeuronType.Hidden:
+                    output = Logistic(sum);
+                    derivative = output * (1.0 - output);
+                    break;
+                case NeuronType.Output:
+                    output = Exp(sum > 45.0 ? 45.0 : sum);
+                    break;
+            }
         }
 
         // Логистическая функция активации

@@ -29,6 +29,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Title title1 = new System.Windows.Forms.DataVisualization.Charting.Title();
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
@@ -50,7 +53,10 @@
             this.buttonTest = new System.Windows.Forms.Button();
             this.label_output = new System.Windows.Forms.Label();
             this.label_PROBALITY = new System.Windows.Forms.Label();
+            this.buttonTrain = new System.Windows.Forms.Button();
+            this.chart_Eavr = new System.Windows.Forms.DataVisualization.Charting.Chart();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDowoutput)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chart_Eavr)).BeginInit();
             this.SuspendLayout();
             // 
             // button1
@@ -259,15 +265,47 @@
             this.label_PROBALITY.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label_PROBALITY.Location = new System.Drawing.Point(153, 18);
             this.label_PROBALITY.Name = "label_PROBALITY";
-            this.label_PROBALITY.Size = new System.Drawing.Size(220, 39);
+            this.label_PROBALITY.Size = new System.Drawing.Size(211, 38);
             this.label_PROBALITY.TabIndex = 20;
             this.label_PROBALITY.Text = "Вероятность";
+            // 
+            // buttonTrain
+            // 
+            this.buttonTrain.Location = new System.Drawing.Point(160, 167);
+            this.buttonTrain.Name = "buttonTrain";
+            this.buttonTrain.Size = new System.Drawing.Size(75, 23);
+            this.buttonTrain.TabIndex = 21;
+            this.buttonTrain.Text = "Обучить";
+            this.buttonTrain.UseVisualStyleBackColor = true;
+            this.buttonTrain.Click += new System.EventHandler(this.buttonTrain_Click);
+            // 
+            // chart_Eavr
+            // 
+            chartArea1.Name = "ChartArea1";
+            this.chart_Eavr.ChartAreas.Add(chartArea1);
+            this.chart_Eavr.Cursor = System.Windows.Forms.Cursors.Arrow;
+            this.chart_Eavr.Location = new System.Drawing.Point(306, 54);
+            this.chart_Eavr.Name = "chart_Eavr";
+            series1.BorderWidth = 3;
+            series1.ChartArea = "ChartArea1";
+            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
+            series1.Color = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            series1.Name = "Series_Earv";
+            this.chart_Eavr.Series.Add(series1);
+            this.chart_Eavr.Size = new System.Drawing.Size(594, 274);
+            this.chart_Eavr.TabIndex = 22;
+            this.chart_Eavr.Text = "График средних энергий ошибок";
+            title1.Name = "График средних энергий ошибок";
+            title1.Text = "График средних энергий ошибок";
+            this.chart_Eavr.Titles.Add(title1);
             // 
             // FormMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(394, 328);
+            this.ClientSize = new System.Drawing.Size(926, 353);
+            this.Controls.Add(this.chart_Eavr);
+            this.Controls.Add(this.buttonTrain);
             this.Controls.Add(this.label_PROBALITY);
             this.Controls.Add(this.label_output);
             this.Controls.Add(this.buttonTest);
@@ -291,8 +329,8 @@
             this.Controls.Add(this.button1);
             this.Name = "FormMain";
             this.Text = "Form1";
-            this.Load += new System.EventHandler(this.FormMain_Load);
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDowoutput)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chart_Eavr)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -321,6 +359,8 @@
         private System.Windows.Forms.Button buttonTest;
         private System.Windows.Forms.Label label_output;
         private System.Windows.Forms.Label label_PROBALITY;
+        private System.Windows.Forms.Button buttonTrain;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chart_Eavr;
     }
 }
 

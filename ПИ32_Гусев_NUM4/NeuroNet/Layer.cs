@@ -12,7 +12,7 @@ namespace ПИ32_Гусев_NUM4.NeuroNet
         protected int numofneurons;
         protected int numofprevneurons;
         protected const double learningrate = 0.05d; // скорость обучения
-        protected const double momentum = 0.050d; // момент инерции
+        protected const double momentum = 0.00d; // момент инерции
         protected double[,] lastdeltaweights; // веса предыдущей итерации слоя
         protected Neuron[] neurons; // массив нейронов текущего слоя
 
@@ -115,7 +115,7 @@ namespace ПИ32_Гусев_NUM4.NeuroNet
                     {
                         for (int j = 0; j < numofprevneurons + 1; j++)
                         {
-                            weights[i, j] = random.NextDouble() * 0.11 - 0.01;
+                            weights[i, j] = random.NextDouble() * 2.0 - 1.0;
                         }
                     }
 

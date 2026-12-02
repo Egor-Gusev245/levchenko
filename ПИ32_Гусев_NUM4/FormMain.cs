@@ -72,9 +72,16 @@ namespace ПИ32_Гусев_NUM4
             label_PROBALITY.Text = (100 * network.Fact.Max()).ToString("0.00") + " %";
         }
 
-        private void FormMain_Load(object sender, EventArgs e)
+        private void buttonTrain_Click(object sender, EventArgs e)
         {
+            network.Train(network);
 
+            for (int i = 0; i < network.E_error_avr.Length; i++)
+            {
+                chart_Eavr.Series[0].Points.AddY(network.E_error_avr[i]);
+            }
+
+            MessageBox.Show("Обучение успешно завершенно.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
