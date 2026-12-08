@@ -55,6 +55,7 @@
             this.label_PROBALITY = new System.Windows.Forms.Label();
             this.buttonTrain = new System.Windows.Forms.Button();
             this.chart_Eavr = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.Test = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDowoutput)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chart_Eavr)).BeginInit();
             this.SuspendLayout();
@@ -299,11 +300,22 @@
             title1.Text = "График средних энергий ошибок";
             this.chart_Eavr.Titles.Add(title1);
             // 
+            // Test
+            // 
+            this.Test.Location = new System.Drawing.Point(160, 197);
+            this.Test.Name = "Test";
+            this.Test.Size = new System.Drawing.Size(75, 23);
+            this.Test.TabIndex = 23;
+            this.Test.Text = "Тест";
+            this.Test.UseVisualStyleBackColor = true;
+            this.Test.Click += new System.EventHandler(this.Test_Click);
+            // 
             // FormMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(926, 353);
+            this.Controls.Add(this.Test);
             this.Controls.Add(this.chart_Eavr);
             this.Controls.Add(this.buttonTrain);
             this.Controls.Add(this.label_PROBALITY);
@@ -361,6 +373,7 @@
         private System.Windows.Forms.Label label_PROBALITY;
         private System.Windows.Forms.Button buttonTrain;
         private System.Windows.Forms.DataVisualization.Charting.Chart chart_Eavr;
+        private System.Windows.Forms.Button Test;
     }
 }
 

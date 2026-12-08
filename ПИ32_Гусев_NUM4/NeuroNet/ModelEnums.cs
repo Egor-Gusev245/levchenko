@@ -2,23 +2,21 @@
 {
     enum NeuronType
     {
-        Hidden,
-        Output
+        Hidden, 
+        Output  
     }
 
     enum MemoryMode
     {
-        GET,
-        SET,
-        INIT
-
+        GET, 
+        SET,  
+        INIT  
     }
 
     enum NetworkMode
     {
-        Train,
-        Test,
-        Demo
-
+        Train, 
+        Test, 
+        Demo  
     }
 }
