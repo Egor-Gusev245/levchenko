@@ -6,69 +6,70 @@ namespace ПИ32_Гусев_NUM4.NeuroNet
 {
     class InputLayer
     {
-        private double[,] trainset; // Матрица обучающей выборки (строка: [метка, 15 пикселей])
-        private double[,] testset; // Матрица тестовой выборки (строка: [метка, 15 пикселей])
-        public double[,] Trainset { get => trainset; } // Свойство только для чтения обучающей выборки
-        public double[,] Testset { get => testset; } // Свойство только для чтения тестовой выборки
-
-        // Конструктор входного слоя: загружает выборку из файла в зависимости от режима
+        
+        private double[,] trainset;
+        private double[,] testset;
+        public double[,] Trainset { get => trainset; }
+        public double[,] Testset { get => testset; }
         public InputLayer(NetworkMode nm)
         {
-            string path = AppDomain.CurrentDomain.BaseDirectory; // Базовая директория приложения
-            string[] tmpArrStr; // Массив строк, считанных из файла
-            string[] tmpStr; // Массив чисел одной строки после Split
+            string path = AppDomain.CurrentDomain.BaseDirectory;
+            string[] tmpArrStr;
+            string[] tmpStr;
 
             switch (nm)
             {
-                case NetworkMode.Train: // Режим обучения
-                    tmpArrStr = File.ReadAllLines(path + "train.txt"); // Считывание всех строк обучающей выборки
-                    trainset = new double[tmpArrStr.Length, 16]; // 16 столбцов: 1 метка класса + 15 пикселей
+                case NetworkMode.Train:
+                    tmpArrStr = File.ReadAllLines(path + "train.txt"); //считывание ииз файла обучающей выборки
+                    trainset = new double[tmpArrStr.Length, 16]; // 16 столбцов: 1 метка цифры + 15 пикселей
 
-                    for (int i = 0; i < tmpArrStr.Length; i++) // Перебор всех строк файла
+                    for (int i=0; i<tmpArrStr.Length; i++)  // цикл перебора строк обучающей выборки
                     {
-                        tmpStr = tmpArrStr[i].Split(' '); // Разбиение i-й строки по пробелам
+                        tmpStr = tmpArrStr[i].Split(' '); // разбиение i-ой строки на массив  отдельных символов
 
-                        for (int j = 0; j < 16; j++) // Заполнение всех 16 значений строки
+                        for (int j=0; j < 16; j++) //заполнение i-ой строки
                         {
-                            trainset[i, j] = double.Parse(tmpStr[j], CultureInfo.InvariantCulture); // Преобразование текста в double
+                            trainset[i, j] = double.Parse(tmpStr[j], CultureInfo.InvariantCulture); //строковое значение числа преобразуется в двойное число
                         }
                     }
                     break;
 
-                case NetworkMode.Test: // Режим тестирования
-                    tmpArrStr = File.ReadAllLines(path + "test.txt"); // Считывание всех строк тестовой выборки
-                    testset = new double[tmpArrStr.Length, 16]; // 16 столбцов: 1 метка класса + 15 пикселей
+                case NetworkMode.Test:
+                    tmpArrStr = File.ReadAllLines(path + "test.txt");
+                    testset = new double[tmpArrStr.Length, 16];
 
-                    for (int i = 0; i < tmpArrStr.Length; i++) // Перебор всех строк файла
+                    for (int i = 0; i < tmpArrStr.Length; i++)
                     {
-                        tmpStr = tmpArrStr[i].Split(' '); // Разбиение i-й строки по пробелам
+                        tmpStr = tmpArrStr[i].Split(' ');
 
-                        for (int j = 0; j < 16; j++) // Заполнение всех 16 значений строки
+                        for (int j = 0; j < 16; j++)
                         {
-                            testset[i, j] = double.Parse(tmpStr[j], CultureInfo.InvariantCulture); // Преобразование текста в double
+                            testset[i, j] = double.Parse(tmpStr[j], CultureInfo.InvariantCulture);
                         }
                     }
                     break;
             }
-        }
 
-        // Перемешивание строк выборки алгоритмом Фишера — Йетса
+        }
+        // фишер йетс
         public void Shuffling_Array_Rows(double[,] arr)
         {
             int rowCount = arr.GetLength(0); // Получаем количество строк в матрице
-            Random random = new Random(); // Генератор случайных чисел для перестановки
+            Random random = new Random();
             for (int i = rowCount - 1; i > 0; i--) // Идём с конца массива к началу
             {
                 int j = random.Next(i + 1); // Выбираем случайный индекс от 0 до i включительно
                 if (i == j) continue; // Если строка выпала сама на себя — пропускаем
-                // Меняем местами i-ю и j-ю строки поэлементно
+                                      // Меняем местами i-ю и j-ю строки
                 for (int k = 0; k < 16; k++)
                 {
-                    double temp = arr[i, k]; // Классический обмен значений через третью переменную
+                    double temp = arr[i, k]; // классический обмен значений через третью переменную
                     arr[i, k] = arr[j, k];
                     arr[j, k] = temp;
                 }
             }
+
         }
+
     }
 }

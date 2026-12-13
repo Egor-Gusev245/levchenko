@@ -9,98 +9,93 @@ namespace ПИ32_Гусев_NUM4
 {
     public partial class FormMain : Form
     {
-        private double[] inputPixels; // Массив входных сигналов (15 пикселей сетки 3x5)
-        private Network network; // Экземпляр искусственной нейронной сети
+        private double[] inputPixels; //Массив входных данных
+        private Network network; //обЪявление нейросети
 
-        // Конструктор главной формы
         public FormMain()
         {
-            InitializeComponent(); // Инициализация элементов интерфейса (из Designer.cs)
+            InitializeComponent();
 
-            inputPixels = new double[15]; // Выделение памяти под 15 входных пикселей
-            network = new Network(); // Создание и инициализация нейросети
+            inputPixels = new double[15];
+            network = new Network();
 
-            buttonLearn.Click += button_SaveTrainSample_Click; // Привязка сохранения обучающего примера
-            buttonTest.Click += button_SaveTestSample_Click; // Привязка сохранения тестового примера
+            buttonLearn.Click += button_SaveTrainSample_Click;
+            buttonTest.Click += button_SaveTestSample_Click;
         }
 
-        // Обработчик нажатия на кнопку-пиксель: инвертирует цвет и значение (0 или 1)
+        // Инвертирование пикселя (черный = 1, белый = 0)
         private void Change_button_status(object sender, EventArgs e)
         {
-            if (((Button)sender).BackColor == Color.White) // Если пиксель белый (выключен)
+            if (((Button)sender).BackColor == Color.White)
             {
-                ((Button)sender).BackColor = Color.Black; // Закрашиваем в черный
-                inputPixels[((Button)sender).TabIndex] = 1d; // Записываем 1 в массив по TabIndex кнопки
+                ((Button)sender).BackColor = Color.Black;
+                inputPixels[((Button)sender).TabIndex] = 1d;
             }
-            else // Если пиксель уже черный (включен)
+            else
             {
-                ((Button)sender).BackColor = Color.White; // Возвращаем белый цвет
-                inputPixels[((Button)sender).TabIndex] = 0d; // Записываем 0 в массив
+                ((Button)sender).BackColor = Color.White;
+                inputPixels[((Button)sender).TabIndex] = 0d;
             }
         }
 
-        // Сохранение нарисованного образа в обучающую выборку train.txt
         private void button_SaveTrainSample_Click(object sender, EventArgs e)
         {
-            string path = AppDomain.CurrentDomain.BaseDirectory + "train.txt"; // Путь к файлу обучения
-            string tmpStr = numericUpDowoutput.Value.ToString(); // Первое число в строке — метка цифры (0–9)
+            string path = AppDomain.CurrentDomain.BaseDirectory + "train.txt";
+            string tmpStr = numericUpDowoutput.Value.ToString();
 
-            for (int i = 0; i < inputPixels.Length; i++) // Перебор всех 15 пикселей
+            for (int i = 0; i < inputPixels.Length; i++)
             {
-                tmpStr += " " + inputPixels[i].ToString(); // Добавление значения пикселя через пробел
+                tmpStr += " " + inputPixels[i].ToString();
             }
-            tmpStr += "\n"; // Переход на новую строку
+            tmpStr += "\n";
 
-            File.AppendAllText(path, tmpStr); // Дозапись строки в конец файла
+            File.AppendAllText(path, tmpStr);
         }
 
-        // Сохранение нарисованного образа в тестовую выборку test.txt
         private void button_SaveTestSample_Click(object sender, EventArgs e)
         {
-            string path = AppDomain.CurrentDomain.BaseDirectory + "test.txt"; // Путь к файлу тестирования
-            string tmpStr = numericUpDowoutput.Value.ToString(); // Первое число — эталонная цифра
+            string path = AppDomain.CurrentDomain.BaseDirectory + "test.txt";
+            string tmpStr = numericUpDowoutput.Value.ToString();
 
-            for (int i = 0; i < inputPixels.Length; i++) // Перебор всех 15 пикселей
+            for (int i = 0; i < inputPixels.Length; i++)
             {
-                tmpStr += " " + inputPixels[i].ToString(); // Добавление значения пикселя через пробел
+                tmpStr += " " + inputPixels[i].ToString();
             }
-            tmpStr += "\n"; // Переход на новую строку
+            tmpStr += "\n";
 
-            File.AppendAllText(path, tmpStr); // Дозапись строки в конец файла
+            File.AppendAllText(path, tmpStr);
         }
 
-        // Распознавание текущего нарисованного образа
+        // Распознавание образа и вывод цифры с вероятностью
         private void buttonrecognize_Click(object sender, EventArgs e)
         {
-            network.ForwardPass(inputPixels); // Прямой проход сигнала через сеть
-            label_output.Text = network.Fact.ToList().IndexOf(network.Fact.Max()).ToString(); // Индекс максимального выхода = распознанная цифра
-            label_PROBALITY.Text = (100 * network.Fact.Max()).ToString("0.00") + " %"; // Вероятность (уверенность) сети в процентах
+            network.ForwardPass(inputPixels);
+            label_output.Text = network.Fact.ToList().IndexOf(network.Fact.Max()).ToString();
+            label_PROBALITY.Text = (100 * network.Fact.Max()).ToString("0.00") + " %";
         }
 
-        // Запуск обучения нейросети и вывод графика ошибки
         private void buttonTrain_Click(object sender, EventArgs e)
         {
-            network.Train(network); // Обучение сети на выборке train.txt
+            network.Train(network);
 
-            for (int i = 0; i < network.E_error_avr.Length; i++) // Перебор ошибок по эпохам
+            for (int i = 0; i < network.E_error_avr.Length; i++)
             {
-                chart_Eavr.Series[0].Points.AddY(network.E_error_avr[i]); // Добавление точки на график
+                chart_Eavr.Series[0].Points.AddY(network.E_error_avr[i]);
             }
 
-            MessageBox.Show("Обучение успешно завершенно.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information); // Уведомление пользователя
+            MessageBox.Show("Обучение успешно завершенно.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        // Запуск тестирования нейросети и вывод графика ошибки
         private void Test_Click(object sender, EventArgs e)
         {
-            network.Test(network); // Прогон сети на тестовой выборке test.txt
+            network.Test(network);
 
-            for (int i = 0; i < network.E_error_avr.Length; i++) // Перебор ошибок по эпохам
+            for (int i = 0; i < network.E_error_avr.Length; i++)
             {
-                chart_Eavr.Series[0].Points.AddY(network.E_error_avr[i]); // Добавление точки на график
+                chart_Eavr.Series[0].Points.AddY(network.E_error_avr[i]);
             }
 
-            MessageBox.Show("Тестирование успешно завершенно.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information); // Уведомление пользователя
+            MessageBox.Show("Тестирование успешно завершенно.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

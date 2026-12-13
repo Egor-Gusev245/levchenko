@@ -5,60 +5,61 @@ namespace ПИ32_Гусев_NUM4.NeuroNet
 {
     class Neuron
     {
-        private NeuronType type; // Тип нейрона (скрытый или выходной)
-        private double[] weights; // Массив весов (weights[0] — порог/смещение bias, остальные — веса входов)
-        private double[] inputs; // Массив входных сигналов, пришедших на нейрон
+        private NeuronType type;
+        private double[] weights; // weights[0] — порог (bias), далее веса входов
+        private double[] inputs;
 
-        private double output; // Выходное значение нейрона после функции активации
-        private double derivative; // Значение производной функции активации (для обратного распространения)
+        private double output;
+        private double derivative;
 
-        // private double a = 0.01d; // Закомментированный параметр наклона (например, для Leaky ReLU)
+        // private double a = 0.01d;
 
-        public double[] Weights { get => weights; set => weights = value; } // Доступ к массиву весов
-        public double[] Inputs { get => inputs; set => inputs = value; } // Доступ к массиву входов
-        public double Output { get => output; } // Только чтение выходного значения
-        public double Derivative { get => derivative; } // Только чтение производной
+        public double[] Weights { get => weights; set => weights = value; }
+        public double[] Inputs { get => inputs; set => inputs = value; }
+        public double Output { get => output; }
+        public double Derivative { get => derivative; }
 
-        // Конструктор нейрона: задает начальные веса и тип нейрона
         public Neuron(double[] memoryWeights, NeuronType typeNeuron)
         {
-            type = typeNeuron; // Сохранение типа нейрона
-            weights = memoryWeights; // Присвоение вектора весов
+            type = typeNeuron;
+            weights = memoryWeights;
         }
 
-        // Вычисление взвешенной суммы и применение функции активации
         public void Activator(double[] i)
         {
             inputs = i; // передача вектора входного сигнала в массив входных данных нейрона
 
-            double sum = weights[0]; // Инициализация суммы весом порога (bias, условно вход равен 1)
+            double sum = weights[0]; // инициализация суммой порога 
 
             // Цикл вычисления индуцированного поля нейрона (линейные преобразования входных сигналов)
             for (int j = 0; j < inputs.Length; j++)
             {
-                sum += inputs[j] * weights[j + 1]; // Прибавление произведения входа на соответствующий вес
+                sum += inputs[j] * weights[j + 1];
             }
             switch (type)
             {
-                case NeuronType.Hidden: // Для скрытого слоя — сигмоида (логистическая функция)
-                    output = Logistic(sum); // Вычисление выхода нейрона
-                    derivative = output * (1.0 - output); // Производная сигмоиды: f'(x) = f(x) * (1 - f(x))
+                case NeuronType.Hidden:
+                    output = Logistic(sum, out derivative); // производная 
                     break;
-                case NeuronType.Output: // Для выходного слоя — числитель Softmax (экспонента)
-                    double clamped = sum < -45.0 ? -45.0 : (sum > 45.0 ? 45.0 : sum); // Ограничение суммы во избежание переполнения Exp
-                    output = Exp(clamped); // Вычисление e^sum (нормировка на сумму происходит в OutputLayer)
+                case NeuronType.Output:
+                    double clamped = sum < -45.0 ? -45.0 : (sum > 45.0 ? 45.0 : sum);
+                    output = Exp(clamped); // числитель Softmax
                     break;
             }
         }
 
-        // Логистическая функция активации (сигмоида)
-        private double Logistic(double sum)
+        // Логистическая функция активации
+        private double Logistic(double sum, out double deriv)
         {
-            // Ограничиваем sum для защиты от переполнения double при вычислении Exp(-sum)
-            if (sum < -45.0) return 0.0; // При очень малом аргументе сигмоида стремится к 0
-            if (sum > 45.0) return 1.0; // При очень большом аргументе сигмоида стремится к 1
+            //ограничение для переполнения типа
+            if (sum < -45.0) sum = -45.0;
+            if (sum > 45.0) sum = 45.0;
 
-            return 1.0 / (1.0 + Math.Exp(-sum)); // Классическая формула сигмоиды: 1 / (1 + e^(-x))
+            double y = 1.0 / (1.0 + Math.Exp(-sum));
+
+            deriv = y * (1.0 - y); // производная
+
+            return y;
         }
     }
 }
